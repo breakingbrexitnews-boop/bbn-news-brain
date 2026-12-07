@@ -241,7 +241,7 @@ def main():
             if i['source'] in seen_s: continue
             seen_s.add(i['source']); links.append((i['source'], i['url']))
         cards.append(dict(score=max(0, min(50, total)), title=rep['title'], why=' '.join(why), tags=tags[:4], links=links[:4], time=max(i['time'] for i in its), ticked=ticked))
-    cards.sort(key=lambda x: (-x['score'], -x['time'].timestamp())); cards = cards[:25]
+    cards.sort(key=lambda x: (-x['score'], -x['time'].timestamp())); cards = cards[:25]; cards.sort(key=lambda x: -x['time'].timestamp())
     write(a.out, cards, status, covered, dropped_trans, now)
     print('cards', len(cards), 'covered', covered, 'trans', dropped_trans, 'feeds ok', sum(1 for s in status if s[1] == 'ok'), '/', len(status))
 
@@ -270,7 +270,7 @@ h2{font-size:17px;margin:8px 0 6px;line-height:1.3}h2 a{color:#111;text-decorati
 .tags span{background:#e8eefc;color:#234;border-radius:99px;padding:2px 9px;font-size:12px}.src{font-size:13px;color:#555;margin:4px 0 8px}.src a{color:#0645ad}
 .btns{display:flex;gap:10px}.b{flex:1;text-align:center;padding:11px 0;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px}.tick{background:#16a34a;color:#fff}.veto{background:#fff;color:#b91c1c;border:2px solid #b91c1c}
 footer{color:#666;font-size:12px;margin:16px 0 30px}</style></head><body><main>
-<h1>BBN News Brain</h1><p class="meta">Built %s UK · top %d of today's contenders · %d feeds worked of %d</p>
+<h1>BBN News Brain</h1><p class="meta">Built %s UK · top %d of today's contenders, newest first · %d feeds worked of %d</p>
 <div class="how"><b>How to use:</b> tap TICK to push a story forward or VETO to block it. It opens a ready-made GitHub note: tap <b>Submit new issue</b> (you must be signed in to GitHub).</div>
 %s<footer>Already-published stories (%d) and trans stories (%d) are left out. Stories queued but not yet live on the site are not known here. Scores come from the desk picker (out of 50, a story can lose points for repeats or a single source). Updates hourly 06:00 to 22:00 UK.</footer></main></body></html>''' % (
         uk.strftime('%a %d %b %H:%M'), len(cards), ok, len(status), '\n'.join(rows), covered, dropped_trans)
