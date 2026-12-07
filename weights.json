@@ -1,0 +1,72 @@
+{
+ "version": "after-2026-12-06",
+ "fit_topics": [
+  [
+   4,
+   "small boat|channel crossing|illegal migra|asylum|migrant hotel|deport|border|grooming gang|foreign criminal|detention centre|brotherhood"
+  ],
+  [
+   3,
+   "brexit|\\beu\\b|brussels|european partnership|sps deal|rejoin|youth visa|fishing fleet|british waters"
+  ],
+  [
+   4,
+   "two-tier|cover-?up|u-?turn|broken promise|hypocri|\\blies\\b|lied|cronyi|undisclosed|dossier|hiring spree"
+  ],
+  [
+   3,
+   "taxpayer|waste|quango|overspend|written off|scrapped|empty|unused|\u00a3\\d+(\\.\\d+)?\\s?(m|bn|million|billion)"
+  ],
+  [
+   3,
+   "net zero|rosebank|oilfield|miliband|wind farm|green (levy|energy|plan|deal)|heat pump|carbon charge"
+  ],
+  [
+   2,
+   "free speech|woke|cancel|online safety|arrested for|bbc bias|licence fee|netflix tax"
+  ],
+  [
+   2,
+   "\\btax|budget|cost of living|energy bills|pension|council tax|stamp duty|inheritance|mansion tax|triple lock"
+  ],
+  [
+   2,
+   "nhs|corridor care|waiting list|a&e|flu"
+  ],
+  [
+   2,
+   "starmer|reeves|burnham|labour|streeting|rayner|cooper|reynolds|downing street|no 10 north"
+  ],
+  [
+   2,
+   "reform uk|farage|zia yusuf|lee anderson|jenrick|badenoch"
+  ],
+  [
+   2,
+   "veteran|armed forces|soldier|troubles bill|call-up|mod letters"
+  ],
+  [
+   2,
+   "housing|rental homes|1\\.5 million homes|graduate visa|digital id|spelling test|gcse|comprehensive|booed"
+  ],
+  [
+   1,
+   "prison|sentence|knife crime|parliament.*repair|corridor care"
+  ]
+ ],
+ "matt_boost": 8,
+ "radar_boost": [
+  7,
+  4,
+  4,
+  2,
+  2
+ ],
+ "repeat_one": 8,
+ "repeat_many": 10,
+ "second_source_bonus": 3,
+ "single_source_pen": 2,
+ "left_frame_pen": 7,
+ "good_news_labour_pen": 6,
+ "legal_pen": 5
+}

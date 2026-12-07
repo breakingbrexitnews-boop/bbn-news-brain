@@ -1,0 +1,45 @@
+name: Build News Brain
+on:
+  schedule:
+    - cron: '0 5-22 * * *'   # UTC; the gate step below keeps only 06:00-22:00 UK time
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  issues: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: UK hours gate
+        id: gate
+        run: |
+          H=$(TZ=Europe/London date +%H)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ $((10#$H)) -lt 6 ] || [ $((10#$H)) -gt 22 ]; }; then echo "run=no" >> "$GITHUB_OUTPUT"; else echo "run=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Make sure pick and veto labels exist
+        if: steps.gate.outputs.run == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create pick --color 16a34a --description "Matt ticked this story" --force || true
+          gh label create veto --color b91c1c --description "Matt vetoed this story" --force || true
+      - name: Build page
+        if: steps.gate.outputs.run == 'yes'
+        run: python3 build.py --out public
+      - uses: actions/configure-pages@v5
+        if: steps.gate.outputs.run == 'yes'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.gate.outputs.run == 'yes'
+        with:
+          path: public
+      - id: deploy
+        if: steps.gate.outputs.run == 'yes'
+        uses: actions/deploy-pages@v4
