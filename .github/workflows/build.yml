@@ -40,6 +40,9 @@ jobs:
         if: steps.gate.outputs.run == 'yes'
         with:
           path: public
+      - name: Let the artifact register
+        if: steps.gate.outputs.run == 'yes'
+        run: sleep 20
       - id: deploy
         if: steps.gate.outputs.run == 'yes'
         uses: actions/deploy-pages@v4
